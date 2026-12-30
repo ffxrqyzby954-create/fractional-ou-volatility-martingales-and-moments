@@ -1,0 +1,445 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Moments under exponential fractional OU volatility]{Martingales and price moments under exponential fractional Ornstein--Uhlenbeck volatility}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Fractional Ornstein--Uhlenbeck process, stochastic volatility, moment explosion, Volterra equation, Gaussian concentration, weighted Hilbert transform}
+\begin{document}
+\begin{abstract}
+Consider a price with volatility $\exp(cV)$ where $c>0$ and $V$ is a fractional Ornstein--Uhlenbeck process driven through the canonical Brownian Volterra kernel. For every Hurst index in $(0,1)$ the price is a martingale exactly at nonpositive correlations. It admits a finite moment above one at some positive date exactly at strictly negative correlations. The proof uses a weighted Hilbert transform for Hurst indices above one half and a one-sided estimate for the inverse kernel below one half. At positive correlation we estimate the Gaussian probability of solutions that survive to maturity with large energy. For general homogeneous Volterra kernels, even a nonnegative kernel with a delay can change the conclusions.
+\end{abstract}
+\maketitle
+
+\section{Statements and scope}
+Let $B,\bar B$ be independent standard Brownian motions in their usual joint filtration. For $-1<\rho<1$, $c>0$ and $S_0>0$, write
+\begin{equation}\label{stock}
+ \dd S_t=S_t e^{cV_t}\dd W_t,\qquad
+ W=\rho B+\sqrt{1-\rho^2}\,\bar B .
+\end{equation}
+Our principal case is
+\begin{equation}\label{ou}
+ V_t=B^H_t-a\int_0^t V_s\dd s,\qquad
+ B^H_t=\int_0^t K_H(t,s)\dd B_s,\qquad a\ge0,\quad 0<H<1,
+\end{equation}
+with the standard positive Molchan--Golosov kernel specified below. The coupling to $B$ matters for the assertions.
+
+\begin{theorem}\label{main}
+For \eqref{stock}--\eqref{ou}, $S$ is a true martingale on every finite horizon if $\rho\le0$, whereas $\E S_T<S_0$ for every $T>0$ if $\rho>0$. Moreover
+\[
+ \exists\,p>1,\ T>0:\quad \E S_T^p<\infty
+ \quad\Longleftrightarrow\quad \rho<0 .
+\]
+\end{theorem}
+
+This addresses the exponential specification in Giorgio, Pacchiarotti and Pigato \cite[Remark 4.5]{GPP}, including strictly positive mean reversion. The finite-moment statement concerns existence. The sharp critical exponent at negative correlation is a separate question. Gassiat \cite{Gassiat} treats the martingale problem for rough Bergomi and related kernels. Gulisashvili \cite{Gul} gives moment explosion criteria for Gaussian volatility, in particular at zero correlation and above a correlation-dependent threshold. Rubtsov \cite{Rub} proves positive-correlation moment explosion for the power convolution kernel of rough Bergomi when $0<H<1/2$. In \eqref{ou} the kernel depends separately on both times, and the proof below includes all $0<H<1$ and positive mean reversion. Bourdon and Jeannin \cite[Assumption 1.1 and Theorem 1.2]{BJ} obtain subcritical moments under negative correlation for convolution kernels with a positive resolvent of a specified form. We use their strategy of controlling deterministic shifts and then applying Gaussian concentration. The estimates below treat the two-variable kernel in \eqref{ou} directly.
+
+For comparison consider $V_t=\int_0^t K(t,s)\dd B_s$, with $K(t,s)=\kappa(t,s)L(t-s)$ for $s<t$, $\kappa(rt,rs)=r^{H-1/2}\kappa(t,s)$ for $r>0$, $H>0$ and $L$ slowly varying at zero. Extend kernels by zero above the diagonal and require, on each finite interval,
+\begin{equation}\label{increment}
+ \|K(t,\cdot)-K(u,\cdot)\|_2^2\le C_T|t-u|^\theta
+ \quad\text{for some }\theta>0 .
+\end{equation}
+This includes the following counterexamples to classification by correlation alone.
+\begin{theorem}\label{general}
+For each $H>0$ and each $\rho\ne0$, kernels in this class with $L=1$ give each of the following possibilities.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item A true martingale with a finite moment above one at some positive date.
+ \item A strict local martingale with infinite moments of all orders above one at every positive date.
+ \item A true martingale with infinite moments of all orders above one at every positive date, even with $\kappa\ge0$.
+\end{enumerate}
+At $\rho=0$ every such price is a martingale and for any $T>0$ all moments above one are infinite if the driver is nonzero on $[0,T]$ in law.
+\end{theorem}
+
+\section{The measure change and local kernel bounds}
+
+For a Volterra kernel we use the same letter for its operator, $(Kf)(t)=\int_0^t K(t,s)f(s)\dd s$. In this section assume the kernel rows are continuous in $L^2(0,T)$ and $g(t)=c\int_0^t K(t,s)\dd B_s$ has continuous paths. Put $C_K=\sup_{t\le T}\|K(t,\cdot)\|_2$. Given a continuous input $g$ consider
+\begin{equation}\label{feedback}
+ Y=g+k K(e^Y),\qquad k=cp\rho,\quad p\ge1 .
+\end{equation}
+Write $\mathcal A$ for the event of a continuous solution on $[0,T]$. On this event let $E(Y)=\int_0^T e^{2Y(s)}\dd s$.
+
+\begin{lemma}\label{identity}
+With $cV=g$ and $\lambda_p=p(p-1)/2$ we have, as an extended nonnegative expectation,
+\begin{equation}\label{formula}
+ \E(S_T/S_0)^p=\E\big[\exp(\lambda_p E(Y))\,\ind_{\mathcal A}\big],
+\end{equation}
+where the integrand on $\mathcal A^c$ is defined as zero.
+\end{lemma}
+\begin{proof}
+Replacing $e^y$ by $e^{\min(y,n)}$ gives a globally Lipschitz function. On intervals of length $\delta$ the row integral over the new interval is bounded by $C_K\sqrt\delta$. Successive contractions therefore give existence, uniqueness and continuous dependence on the input for each truncation. Consistency up to exits from $(-n,n)$ gives a measurable maximal solution, extendible past any finite endpoint up to which it stays bounded. Indeed, extending the bounded integrand by zero gives a continuous past contribution by row continuity.
+
+Let $\tau_n=\inf\{t:|g(t)|\ge n\}$. On $\{\tau_n>T\}$ first integrate out $\bar B$ conditionally on $B$. The remaining exponential is the product of $\exp(\lambda_p\int_0^T e^{2g(s)}\dd s)$ and the stochastic exponential at $T$ of
+\[
+ p\rho\int_0^{\cdot\wedge\tau_n} e^{g(s)}\dd B_s.
+\]
+Its bounded integrand makes the latter a probability density. Under that measure the Brownian drift shift is $p\rho e^{g(s)}\ind_{\{s\le\tau_n\}}$. Substitution in the deterministic-kernel stochastic integral, first at rational times and then by continuity, gives \eqref{feedback} for the old process up to exit, with an input of the original Gaussian law. Uniqueness identifies the exit and the energy on survival inside $(-n,n)$. Monotone convergence on both sides proves \eqref{formula}.
+\end{proof}
+
+The kernel in \eqref{ou} is
+\begin{equation}\label{meanreversion}
+ K_H^a(t,s)=K_H(t,s)-a\int_s^t e^{-a(t-u)}K_H(u,s)\dd u.
+\end{equation}
+This follows by stochastic Fubini and the linear integral equation. The row continuity and path continuity follow from those of fractional Brownian motion. We recall the kernels, with positive constants $d_H$ chosen so that $\|K_H(t,\cdot)\|_2=t^H$ \cite{DU}. For $H=1/2$ we have $K_H=1$ on $0<s<t$. For $\beta=|H-1/2|>0$ the formulas are
+\begin{align}
+ H<1/2:\quad K_H(t,s)
+ &=d_H\left[(s/t)^\beta(t-s)^{-\beta}
+   +\beta s^\beta\int_s^t u^{-1-\beta}(u-s)^{-\beta}\dd u\right], \label{rough}\\
+ H>1/2:\quad K_H(t,s)
+ &=d_Hs^{-\beta}\int_s^t u^\beta(u-s)^{\beta-1}\dd u. \label{smooth}
+\end{align}
+In \eqref{rough} the ratio of the first term at $u$ to that at $t$ is at most $((t-s)/(u-s))^{2\beta}$, and the second term increases. The other kernels are nondecreasing in $t$. Hence
+\[
+ \int_s^t K_H(u,s)\dd u\le C_H(t-s)K_H(t,s),
+ \qquad C_H=\max\{1,(2H)^{-1}\}.
+\]
+Choose $\delta>0$ so that $a C_H\delta\le1/2$. Then
+\begin{equation}\label{band}
+ \tfrac12 K_H(t,s)\le K_H^a(t,s)\le K_H(t,s)\quad (0<t-s\le\delta).
+\end{equation}
+For $u=T-d>0$ with $0<d<\min(\delta,T)$, the formulas also give
+\begin{equation}\label{last}
+ l(t-s)^{\alpha-1}\le K_H^a(t,s)\le L_0(t-s)^{\alpha-1}
+ \quad (u\le s<t\le T),\qquad \alpha=H+1/2,
+\end{equation}
+with $0<l\le L_0<\infty$. Indeed $s/t$ is bounded away from zero there and the integral term in \eqref{rough} is $O((t-s)^{1-\beta})$.
+
+For $k\le0$ the solution of \eqref{feedback} is global for every continuous input. On each interval of length at most $\delta$ the past contributes a bounded continuous function, and the new integral times $k$ is nonpositive by \eqref{band}. This bounds $Y$ above, then bounds the exponential and the whole integral in absolute value. Iteration proves the claim. At $p=1$, \eqref{formula} and the nonnegative local martingale property now give the martingale assertion for $\rho\le0$.
+\section{Positive correlation and large energy on surviving paths}
+
+We prove an implication using only the continuity hypotheses of Lemma~\ref{identity} and \eqref{last} for $K$ with $\alpha>1/2$. Assume $k>0$. On a terminal interval $[u,T]$ as in \eqref{last}, set
+\[
+ h=\ind_{[u,T]}/\sqrt d,\qquad A=\int_0^T h\dd B,\qquad
+ q=cKh,\qquad g=G+Aq.
+\]
+Then $A$ is standard normal independent of the continuous Gaussian process $G$. The function $q$ vanishes up to $u$, is nonnegative thereafter and has positive minimum on $[v,T]$ for each $u<v<T$.
+
+Take $h_0=-k/c$ on $[0,T]$, $A_0=\langle h_0,h\rangle$, $G_0=cK(h_0-A_0h)$. The input $G_0+A_0q$ gives $Y=0$. Since $h_0-A_0h$ is orthogonal to $h$, $G_0$ is a Cameron--Martin shift of $G$. Thus $U=\{\|G-G_0\|_\infty<\eps\}$ has positive probability for every $\eps>0$. Choose $\eps$ small enough that the solutions at $A_0$ satisfy $|Y|\le1$ on $U$, using continuous dependence for the truncation at $2$. All values of $A$ give this same bounded prefix on $[0,u]$.
+
+Fix $v\in(u,T)$. Incorporate the integral from $[0,u]$ into the input on $[u,T]$. This past term is uniformly bounded on $U$. Hence for large enough $A_1>A_0$, uniformly on $U$ and for all $A\ge A_1$, the modified input exceeds any prescribed $M>1$ throughout $[v,T]$. Set $M_j=M+j$, $s_0=v$ and
+\[
+ s_{j+1}-s_j=\left(\frac{\alpha M_{j+1}}{kl e^{M_j}}\right)^{1/\alpha}.
+\]
+For large $M$ the sum is less than $T-v$. If a solution existed through $T$, positivity and integration over $[s_j,t]$ in \eqref{last} would give inductively $Y(t)\ge M_j$ on $[s_j,T]$, contradicting boundedness. Thus $\Pp(\mathcal A)<1$, proving the strict expectation loss when $p=1$.
+
+Now let $p>1$. Fix any residual path in $U$. For each integer $n>2$ the maximum of the solution truncated at level $n$ varies continuously with $A$. At $A_0$ it is at most one and at $A_1$ it is at least $n$. At some $A_n\in[A_0,A_1]$ it equals $n$, so the truncation is inactive throughout. Denote this genuine solution by $Y_n$ and its energy by $E_n$. At the maximum,
+\[
+ n\le \|G+A_nq\|_\infty+k C_K\sqrt{E_n},
+\]
+which implies $E_n\to\infty$ uniformly in these choices.
+
+We quantify stability of a surviving solution $Y=Y_n$ of energy $E$. Choose $\max(1,1/\alpha)<m<2$, write $m'=m/(m-1)$ and put
+\[
+ Q=\sup_{u\le t\le T}\|k K(t,\cdot)\|_{L^{m'}(u,t)}<\infty,\qquad
+ F=\|e^Y\|_{L^m(u,T)}\le d^{1/m-1/2}\sqrt E.
+\]
+Finiteness of $Q$ follows from \eqref{last}. Until the solution $\widetilde Y$ at $A_n+\Delta$ differs from $Y$ by one,
+\[
+ |\widetilde Y(t)-Y(t)|\le|\Delta|\|q\|_\infty+
+ e\int_u^t |kK(t,s)| e^{Y(s)}|\widetilde Y(s)-Y(s)|\dd s.
+\]
+Partition $[u,T]$ according to $e^{mY(s)}\dd s$ into $N\le1+(2eQF)^m$ intervals $I$ on each of which $eQ\|e^Y\|_{L^m(I)}\le1/2$. If $D_j$ denotes the running maximum difference through interval $j$, H\"older's inequality applied to the past intervals and the current one gives, also on a last partial interval,
+\[
+ D_0=0,\qquad D_{j+1}\le2|\Delta|\|q\|_\infty+(1+2eQF)D_j.
+\]
+Consequently the difference stays below $1/2$ and the new solution survives when
+\[
+ |\Delta|\le r_n=\big[8(1+\|q\|_\infty)(3+2eQF)^{N+1}\big]^{-1}.
+\]
+Indeed iteration precludes a first exit, and a bounded solution continues. Here
+\[
+ \log(1/r_n)\le C(1+E_n^{m/2})\log(2+E_n)=o(E_n).
+\]
+The normal density has a positive minimum $\eta$ on $[A_0-1,A_1+1]$. For this fixed residual path the integral in \eqref{formula} over $A$ is at least
+$2\eta r_n\exp(\lambda_p e^{-2}E_n)$ for every $n$, hence infinite. This pointwise bound on the integral needs no measurable selection of $A_n$. Since $\Pp(U)>0$, the expectation is infinite.
+
+At $\rho=0$, conditional Gaussian integration gives the martingale assertion and \eqref{formula} holds with $Y=g$. If $g$ is nonzero in law, there is a Cameron--Martin shift $q$ strictly positive on an interval of positive length, for example the covariance with a nondegenerate coordinate. On $\|g-nq\|_\infty\le1$ the energy grows at least exponentially in $n$. By the Cameron--Martin formula and symmetry the probability of this ball is at least $\Pp(\|g\|_\infty\le1)\exp(-n^2\|q\|_{\rm CM}^2/2)$. This proves divergence for all $p>1$.
+
+\section{Negative correlation and deterministic estimates}
+
+The following reduction uses Gaussian isoperimetry \cite{Borell} in the manner of \cite{BJ}. For $b$ in a compact interval $J\subset(0,\infty)$ consider
+\begin{equation}\label{deter}
+ x=K(f-bz),\qquad z=e^{x+g_*},\qquad
+ f\in L^2(0,T),\quad g_*\in C[0,T],\quad\|g_*\|_\infty\le\eps .
+\end{equation}
+Suppose the negative feedback equation is global for all continuous inputs. We seek, on some fixed horizon, constants uniform in $b\in J$ such that
+\begin{equation}\label{estimate}
+ \|z\|_2\le C(1+\|f\|_2).
+\end{equation}
+
+\begin{lemma}\label{concentration}
+If \eqref{estimate} holds for some $\eps>0$ and $J=[c|\rho|,2c|\rho|]$ with $\rho<0$, then $\E S_T^p<\infty$ for some $p>1$.
+\end{lemma}
+\begin{proof}
+The Gaussian law of $g$ gives mass $a_0>0$ to the centered closed ball of radius $\eps$ in the supremum norm. Its Cameron--Martin ball of radius $r$ is the image of $\{\|h\|_2\le r\}$ under $cK$, by the Gaussian integral representation. For inputs $g_*+cKh$ in the enlarged set, \eqref{deter} with $f=ch$ yields $\sqrt{E(Y)}\le C(1+cr)$, where $Y=x+g_*$ and $k=-b$. Borell's inequality bounds the probability of the complement by $1-\Phi(\Phi^{-1}(a_0)+r)$, with $\Phi$ the standard normal distribution function (the case $a_0=1$ is immediate). Thus $\E\exp(\eta E(Y))<\infty$ for some $\eta>0$ independent of $b\in J$. Take $1<p<2$ close enough to one that $\lambda_p<\eta$ and use \eqref{formula} with $b=cp|\rho|$.
+\end{proof}
+
+Below $I_+^\nu$ denotes integration from zero with kernel $t^{\nu-1}/\Gamma(\nu)$, $D_+^\nu=(\mathrm d/\mathrm dt) I_+^{1-\nu}$ for $0<\nu<1$. In estimates $C$ may change from line to line. Constants for short time bounds are uniform for $T\le1$ unless indicated otherwise.
+
+\section{Hurst indices below one half}
+
+Put $\beta=1/2-H$, $\alpha=1-\beta$. Take $T\le\min(1,\delta)$, so $0\le K_H^a\le K_H$. For $x=K_H^a h$ we first establish
+\begin{equation}\label{inverse}
+ h=k_H\Gamma(\beta)D_+^\alpha x-Rx+aLx
+\end{equation}
+for smooth $h$ compactly supported in $(0,T)$, with $k_H=(d_H\Gamma(\alpha)\Gamma(\beta))^{-1}$ and
+\begin{align*}
+ (Rx)(t)&=k_Ht^{\beta-1}\int_0^1 \ell'(v)x(tv)\dd v,
+ &\ell(v)&=(v^\beta-1)(1-v)^{\beta-1},\\
+ (Lx)(t)&=k_Ht^\beta\int_0^1 (1-v)^{\beta-1}v^\beta x(tv)\dd v .
+\end{align*}
+Indeed $X=x+aI_+^1 x=K_H h$. Writing $U=I_+^\alpha(t^\beta h)$, \eqref{rough} gives
+\[
+ X=d_H\Gamma(\alpha)\left[t^{-\beta}U+\beta I_+^1(t^{-1-\beta}U)\right],
+ \qquad X'=d_H\Gamma(\alpha)t^{-\beta}U'.
+\]
+By the semigroup law, $h=k_H\Gamma(\beta)t^{-\beta} I_+^\beta(t^\beta X')$. In the integral applied to $x'$ separate the weight $(s/t)^\beta$ into $1$ and $(s/t)^\beta-1$. Integration by parts in the second term gives $-Rx$, since $\ell(1)=0$ and $x(0)=0$. The remaining term applied to $ax$ gives $aLx$.
+
+Both $R$ and $L$ preserve positivity. Indeed $1-v^\beta\le\beta v^{\beta-1}(1-v)$ implies $\ell'\ge0$, and $\ell'$ is integrable since $\ell(0)=-1$. Writing $k(v)=K_H(1,v)$, we have $\int_0^1 k(v)v^{-1/2}\dd v<\infty$: in \eqref{rough} the second term is $O(v^{-\beta})$ by scaling the integration variable by $v$, and the first term has at worst an integrable singularity at one. Homogeneity gives
+\[
+ (K_H f)(tu)=(tu)^{1-\beta}\int_0^1 k(v)f(tuv)\dd v.
+\]
+Using $\|f(\cdot\,uv)\|_2\le(uv)^{-1/2}\|f\|_2$ and Minkowski's inequality now yields
+\begin{equation}\label{Rbounds}
+ \|RK_H f\|_2\le C_R\|f\|_2,\qquad
+ \|LK_H f\|_2\le C_L T\|f\|_2.
+\end{equation}
+The factors in the outer integrals are respectively $\ell'(u)u^H$ and $(1-u)^{\beta-1}u^{\beta+H}$, up to constants. By positivity the bounds apply to $K_H^a$ as well.
+
+For smooth $x$ with $x(0)=0$,
+\begin{equation}\label{chain}
+ \int_0^T e^x D_+^\alpha x\dd t
+ \ge (I_+^\beta(e^x-1))(T)\ge-T^\beta/\Gamma(1+\beta).
+\end{equation}
+In fact $\Gamma(1-\alpha)D_+^\alpha x$ is the sum of $t^{-\alpha}x(t)$ and $\alpha\int_0^t(x(t)-x(s))(t-s)^{-1-\alpha}\dd s$. Apply convexity to each difference, including that from zero, then integrate. Equations \eqref{inverse} and \eqref{chain} remain valid for $x=K_H^a h$, $h\in L^2$. Approximate $h$ in $L^2$ by the smooth inputs used above. The images converge uniformly by the row bound, and their fractional derivatives converge in $L^2$ by \eqref{inverse} and \eqref{Rbounds}. The distributional derivative of $I_+^\beta x$ identifies the limit.
+
+In \eqref{deter} write $h=f-bz$, $A=\|z\|_2$, $F=\|f\|_2$. Since $x\le K_H f_+$, we have $Rx\le RK_H f_+$. Pairing \eqref{inverse} with $e^x$ and using \eqref{chain} gives
+\[
+ -C-C_Re^\eps AF-a C_L T e^\eps A(F+bA)
+ \le \langle e^x,h\rangle
+ \le e^\eps AF-b e^{-\eps}A^2.
+\]
+Fix $\eps>0$ and take $T$ sufficiently small that $a C_L T e^{2\eps}\le1/2$. Absorbing the quadratic term and applying Young's inequality proves \eqref{estimate}.
+
+For $H=1/2$, $x'=h-ax$ and $x(0)=0$. Hence
+$\langle e^x,h\rangle=e^{x(T)}-1+a\int_0^T xe^x\dd t\ge-1-aT/e$.
+The same upper bound proves \eqref{estimate} directly.
+\section{Hurst indices above one half}
+
+Let $\beta=H-1/2\in(0,1/2)$, $k_H=d_H\Gamma(\beta)$. We begin with $a=0$, on the positive half-line. Formula \eqref{smooth} gives
+\begin{equation}\label{deriv}
+ x=K_H h,\qquad x'=k_H t^\beta I_+^\beta(t^{-\beta}h).
+\end{equation}
+We use the Hilbert transform $\mathcal H$ with multiplier $-i\operatorname{sgn}\xi$ and kernel $\mathrm{pv}\,1/(\pi t)$, extending inputs by zero to the negative half-line. On $t>0$ define
+\[
+ Mh=t^\beta\big[\cos(\pi\beta)I+\sin(\pi\beta)\mathcal H\big](t^{-\beta}h).
+\]
+Initially the inputs are smooth and compactly supported in $(0,\infty)$.
+
+\begin{lemma}\label{rotation}
+The operator $M$ extends boundedly to $L^2(0,\infty)$, with
+\begin{equation}\label{pos}
+ \langle w,Mw\rangle\ge \cos(\pi\beta)\|w\|_2^2
+ \quad\text{for }w\ge0 .
+\end{equation}
+For smooth compactly supported $h$ with $\int_0^\infty s^{-\beta}h(s)\dd s<0$, if $x=K_H h$ and $w=e^x$, then
+\begin{equation}\label{pair}
+ \langle w,Mh\rangle\ge-C(1+\|h\|_2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The weighted Hilbert transform equals the ordinary restricted transform plus the operator with nonnegative kernel
+\[
+ D(t,s)=\frac{(t/s)^\beta-1}{\pi(t-s)}.
+\]
+Substituting $s=tu$ and applying Minkowski bounds its norm by
+$\pi^{-1}\int_0^\infty |(u^{-\beta}-1)/(1-u)|u^{-1/2}\dd u<\infty$.
+The ordinary transform is skew-adjoint under zero extension and restriction, proving \eqref{pos}.
+
+By \eqref{smooth},
+\begin{equation}\label{tail}
+ K_H(t,s)=d_H s^{-\beta}\left[t^{2\beta}/(2\beta)+O(s^{2\beta})\right],\qquad t\ge s.
+\end{equation}
+Indeed after scaling the integration variable by $s$ the difference between $v^\beta(v-1)^{\beta-1}$ and $v^{2\beta-1}$ is integrable on $[1,\infty)$, being $O(v^{2\beta-2})$ at infinity. Thus $w$ decays at least as fast as $\exp(-c_1 t^{2\beta})$ eventually for some $c_1>0$, and $\int_0^\infty wx'\dd t=-1$.
+
+Put $v=t^{-\beta}x'$ and extend by zero. By \eqref{deriv}, $v=k_H I_+^\beta(t^{-\beta}h)$ belongs to $L^2(\R)$, with tail $O(t^{\beta-1})$. For the right fractional derivative
+\[
+ D_-^\beta v(t)=c_\beta\int_0^\infty\frac{v(t)-v(t+r)}{r^{1+\beta}}\dd r,
+ \qquad c_\beta=\beta/\Gamma(1-\beta),
+\]
+we obtain
+\begin{equation}\label{multiplier}
+ t^\beta D_-^\beta v(t)=k_H Mh(t).
+\end{equation}
+Indeed the Fourier multipliers for $D_-^\beta$ and $I_+^\beta$ are $(-i\xi)^\beta$ and $(i\xi)^{-\beta}$, with principal powers. The former follows by integration by parts in the difference integral and the latter by damping the kernel with $e^{-\eta t}$ and letting $\eta\downarrow0$ in $L^2$ on these inputs. Their product is $\exp(-i\pi\beta\operatorname{sgn}\xi)$. The difference integral converges also in $L^2$ since $v,v'\in L^2$.
+
+For $q=(t/(t+r))^\beta$ put
+\[
+ L(t,r)=(1+\beta)q-r\partial_r q
+   =q\left(1+\beta+\frac{\beta r}{t+r}\right).
+\]
+Integrating by parts in $r$ gives
+\begin{equation}\label{diff}
+ t^\beta D_-^\beta v(t)=c_\beta\int_0^\infty
+ \frac{(1+\beta)r x'(t)-L(t,r)(x(t+r)-x(t))}{r^{2+\beta}}\dd r.
+\end{equation}
+To see the cancellation, differentiate $r x'(t)-q(x(t+r)-x(t))$. This expression is $O(r^2)$ at zero for fixed $t>0$ and $O_t(r+r^\beta)$ at infinity, so the boundary terms vanish. We may integrate \eqref{diff} against $w(t)$ before evaluating the $r$ integral. Indeed $x$ vanishes near zero and $x',x''$ are bounded by \eqref{deriv} for the current inputs. For small $r$ the numerator vanishes near $t=0$ and elsewhere is uniformly $O(r^2)$, using $L(t,r)=1+\beta+O(r/t)$. For $r\ge1$ it is $O(r)$. These bounds suffice since $w\in L^1$.
+
+For fixed $r$, $L(t,r)$ increases to $1+\beta$ as $t\to\infty$. In terms of $y=t/(t+r)$ it is $y^\beta(1+2\beta-\beta y)$, with positive derivative on $(0,1)$. Convexity gives
+\begin{align*}
+ \int_0^\infty w(t)L(t,r)(x(t+r)-x(t))\dd t
+ &\le \int_0^\infty L(t,r)(w(t+r)-w(t))\dd t\\
+ &=-\int_0^\infty P_r(t)w(t)\dd t,
+\end{align*}
+where $P_r(t)=L(t,r)-\ind_{\{t>r\}}L(t-r,r)\ge0$ (the second term is zero for $t\le r$). Integration up to $N>r$ leaves the integral of $L$ from $N-r$ to $N$, so $\int P_r=(1+\beta)r$. Also $P_r(t)=P_1(t/r)$ and $P_r(t)\le Cr^2/t^2$ for $t\ge2r$, by differentiating $L$. Since $H<1$,
+\[
+ \int_0^\infty P_r(t)t^H\dd t\le C r^{H+1}.
+\]
+Using $\int wx'=-1$ in \eqref{diff} therefore gives
+\[
+ k_H\langle w,Mh\rangle\ge
+ -c_\beta\int_0^\infty r^{-2-\beta}
+   \int_0^\infty P_r(t)(1-w(t))_+\dd t\dd r .
+\]
+Here $(1-w(t))_+\le\min\{1,t^H\|h\|_2\}$ by the row norm. For $r\le1$ the resulting power is $r^{H-1-\beta}=r^{-1/2}$, and for $r>1$ it is $r^{-1-\beta}$. This proves \eqref{pair}.
+\end{proof}
+
+\subsection{Extension of the finite-interval equation}
+To apply the lemma to \eqref{deter} with $K=K_H$, extend $g_*$ constantly after $T\le1$. Extend $f$ by a negative constant on $(T,T+1]$ and by zero later, choosing the constant so that $\int_0^{T+1}s^{-\beta} f(s)\dd s\le-2$. We can do so with
+\[
+ \|f\|_{L^2(0,\infty)}\le C\big(1+\|f\|_{L^2(0,T)}\big),
+\]
+by Cauchy--Schwarz and $\beta<1/2$. The extended negative feedback has a unique solution on each finite interval by positivity. Its restriction gives the original solution. Since $x\le K_H f$, \eqref{tail} gives stretched exponential decay for $w=e^x$ and $z=w e^{g_*}$. In particular $h=f-bz\in L^2(0,\infty)$, with $h\le0$ after $T+1$.
+
+Approximate $h$ in $L^2$ by smooth compactly supported $h_n$ on $(0,\infty)$ with $h_n\le0$ after $T+2$, using cutoffs and nonnegative mollifiers of radius less than one. For large $n$, $\int_0^{T+2}s^{-\beta}h_n(s)\dd s\le-1$. Dropping the nonpositive tail contribution to $K_H h_n$ and applying \eqref{tail} to this prefix gives
+$K_H h_n(t)\le-c_2 t^{2\beta}+C$ for $t\ge T+2$, uniformly in $n$. On compact intervals the row bound gives uniform convergence. Thus $\exp(K_Hh_n)\to w$ in $L^2$ and \eqref{pair} passes to $h$.
+
+Choose $\eps>0$ so that $\|M\|(e^\eps-1)\le\cos(\pi\beta)/2=:\kappa$. By \eqref{pos}, $\langle w,Mz\rangle\ge\kappa\|w\|_2^2$. Applying \eqref{pair} to $h=f-bz$ gives
+\[
+ b\kappa\|w\|_2^2\le \|M\|\|w\|_2\|f\|_2+C(1+\|f\|_2+b\|z\|_2).
+\]
+Use $\|z\|_2\le e^\eps\|w\|_2$, Young's inequality and the extension bound for $f$. Restriction to $[0,T]$ proves \eqref{estimate} with a constant uniform for $T\le1$ and $b\in J$.
+
+\subsection{Positive mean reversion}
+Now set $x=K_H^a h$ on $[0,T]$. Write $A v=t^\beta I_+^\beta(t^{-\beta}v)$, so $x'+ax=k_H A h$. We claim that
+\begin{equation}\label{pert}
+ q=(a/k_H)t^\beta D_+^\beta(t^{-\beta}x)
+ \quad\text{satisfies}\quad
+ \|q\|_2\le C_H aT(1+aT)\|h\|_2,\qquad x=K_H(h-q).
+\end{equation}
+Indeed integrating the differential equation with the exponential factor and using monotonicity of $t^\beta$ gives
+\[
+ t^{-\beta}|x|\le k_H I_+^{1+\beta}(t^{-\beta}|h|),\qquad
+ t^{-1-\beta}|x|\le(k_H/\beta) I_+^\beta(t^{-\beta}|h|).
+\]
+Thus $t^{-\beta}x$ is absolutely continuous with zero initial value. The first bound tends to zero by Cauchy--Schwarz, and the derivative terms are integrable by the two bounds and $t^{-\beta}h\in L^1$. Hence
+\begin{align*}
+ t^\beta D_+^\beta(t^{-\beta}x)
+ &= k_Ht^\beta I_+^1(t^{-\beta}h)
+   -at^\beta I_+^{1-\beta}(t^{-\beta}x)
+   -\beta t^\beta I_+^{1-\beta}(t^{-1-\beta}x).
+\end{align*}
+The terms involving $x$ are bounded in absolute value by constants times $a t^\beta I_+^2(t^{-\beta}|h|)$ and $t^\beta I_+^1(t^{-\beta}|h|)$ respectively. The operator with kernel $(t/s)^\beta\ind_{\{s<t\}}$ has Hilbert--Schmidt norm $O(T)$, and insertion of $t-s$ gives $O(T^2)$. This proves the norm bound. The semigroup law gives $Aq=(a/k_H)x$, whence $x'=k_H A(h-q)$ and \eqref{pert} follows.
+
+With $h=f-bz$ in \eqref{deter}, apply the preceding $a=0$ estimate with input $f-q$. We get
+\[
+ \|z\|_2\le C\left(1+\|f\|_2+
+ C_H aT(1+aT)(\|f\|_2+b\|z\|_2)\right).
+\]
+Taking $T$ small uniformly for $b\in J$ proves \eqref{estimate}. Lemma~\ref{concentration} now completes Theorem~\ref{main}.
+\section{Homogeneous kernels with different conclusions}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+For $0<H<1$, use $K_H$ and $-K_H$. Both satisfy \eqref{increment} by the fractional Brownian covariance. Changing $B$ to $-B$ exchanges the sign of the correlation, so Theorem~\ref{main} with $a=0$ yields (i) and (ii).
+
+For $H\ge1$ let $\gamma=H-1/2$ and use either sign of $K(t,s)=s^\gamma\ind_{\{s<t\}}$. These kernels have the required homogeneity, and squared row increments on $[0,T]$ are bounded by $T^{2\gamma}|t-u|$. For the positive sign, \eqref{last} holds with $\alpha=1$. Thus the positive-correlation proof applies, and negative feedback is global by positivity. To see \eqref{estimate}, fix $T=1$, write $h=f-bz$, $w=e^x$, and observe $x'=t^\gamma h$ and $|x(t)|\le C t^H\|h\|_2$. Integration by parts gives
+\[
+ \langle w,h\rangle=\int_0^1 t^{-\gamma}w'(t)\dd t
+ =w(1)-1+\gamma\int_0^1 t^{-\gamma-1}(w(t)-1)\dd t
+ \ge-1-C\|h\|_2 .
+\]
+Indeed $t^{-\gamma}(w(t)-1)\to0$, and $(1-w)_+\le |x|$. Combining with $\langle w,h\rangle\le e^\eps\|z\|_2\|f\|_2-b e^{-\eps}\|z\|_2^2$ proves the estimate. Lemma~\ref{concentration} and a sign reversal give the claim.
+
+For (iii), at any $H>0$ take
+\[
+ K(t,s)=t^{H-1/2}\ind_{\{s\le t/2\}},\qquad V_t=t^{H-1/2} B_{t/2},\qquad V_0=0 .
+\]
+Writing $\gamma=H-1/2$, the squared row difference at $t\ge u>0$ is
+\[
+ \tfrac12 u(t^\gamma-u^\gamma)^2+\tfrac12(t-u)t^{2\gamma}
+ \le C_{H,T}(t-u)^{\min(2H,1)}.
+\]
+For $t-u\ge u$ both terms are bounded by $C(t-u)^{2H}$ by scaling. Otherwise $t$ and $u$ are comparable, and the first term is bounded by $C(t-u)^2u^{2H-2}\le C(t-u)u^{2H-1}$, which gives the assertion for both terms. The estimate extends to $u=0$ and yields a continuous version by Gaussian moments.
+
+On $[t/2,t]$ the full volatility curve is measurable at $t/2$. Thus conditional Gaussian integration gives $\E[S_t\mid\mathcal F_{t/2}]=S_{t/2}$. Repeated halving and Fatou's lemma imply $\E S_t\ge S_0$, and the supermartingale inequality gives equality. For $p>1$ the same conditioning yields
+\[
+ \E[S_T^p\mid\mathcal F_{T/2}]
+   =S_{T/2}^p\exp\left(\lambda_p\int_{T/2}^T e^{2cV_u}\dd u\right).
+\]
+Choose $M$ so that $\{\sup_{s\le T/4}|B_s|\le M,\ S_{T/4}\ge e^{-M}\}$ has positive probability. Given such a history at $T/4$, the probability that $B_s\ge n$ throughout $[3T/8,T/2]$ is at least $e^{-C n^2}$ for large $n$. Require the value at $3T/8$ to lie in $[n+1,n+2]$ and the subsequent drop from that value to be at most one. Meanwhile $\log(S_{T/2}/S_{T/4})$ is conditionally Gaussian with uniformly bounded mean and variance because the volatility curve is known and bounded. For large fixed $D$, the probability that this log return is less than $-Dn$ is at most $e^{-Cn^2}/2$. Thus with conditional probability at least $e^{-Cn^2}/2$ we have both $S_{T/2}\ge e^{-M-Dn}$ and $V_u\ge c_0 n$ on $[3T/4,T]$ for some $c_0>0$. The resulting lower bound on $\E S_T^p$ is a positive constant times
+\[
+ \exp\big(-Cn^2-pM-pDn+\lambda_p(T/4)e^{2cc_0 n}\big),
+\]
+which tends to infinity. The zero-correlation assertion was proved in Section~3.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Borell}
+C. Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. \textbf{30} (1975), 207--216.
+\bibitem{BJ}
+A. Bourdon and T. Jeannin, \emph{Moments in rough Bergomi and boundary attainment in rough Heston}, \href{https://arxiv.org/abs/2606.07482}{arXiv:2606.07482} (2026).
+\bibitem{DU}
+L. Decreusefond and A. S. \"Ust\"unel, \emph{Stochastic analysis of the fractional Brownian motion}, Potential Anal. \textbf{10} (1999), 177--214.
+\bibitem{Gassiat}
+P. Gassiat, \emph{On the martingale property in the rough Bergomi model}, \href{https://arxiv.org/abs/1811.10935}{arXiv:1811.10935} (2019).
+\bibitem{GPP}
+G. Giorgio, B. Pacchiarotti and P. Pigato, \emph{Short-time asymptotics for non self-similar stochastic volatility models}, \href{https://arxiv.org/abs/2204.10103v3}{arXiv:2204.10103v3} (2023).
+\bibitem{Gul}
+A. Gulisashvili, \emph{Gaussian stochastic volatility models: Scaling regimes, large deviations, and moment explosions}, \href{https://arxiv.org/abs/1808.00421v9}{arXiv:1808.00421v9} (2019).
+\bibitem{Rub}
+B. Rubtsov, \emph{Price moments in the rough Bergomi model with positive correlation}, Zenodo (2026), \href{https://zenodo.org/records/25788282}{record 25788282}.
+\end{thebibliography}
+\end{document}
